@@ -1,0 +1,417 @@
+participants: 73   observations: 365 
+
+
+############ A  RATE/RECOVERY SIMPLE EFFECTS, HOLM-CORRECTED ACROSS SESSIONS ############ 
+              DV               contrast DayThisTime estimate    SE    df
+1  AOASatisfying Recovery - No recovery           1  -18.490 22.66 145.6
+2  AOASatisfying Recovery - No recovery           2  -33.080 22.66 145.6
+3  AOASatisfying Recovery - No recovery           3  -17.480 22.66 145.6
+4  AOASatisfying Recovery - No recovery           4   58.280 22.66 145.6
+5  AOASatisfying Recovery - No recovery           5   30.190 22.66 145.6
+6        Valence Recovery - No recovery           1  -22.970 22.57 143.8
+7        Valence Recovery - No recovery           2    4.565 22.57 143.8
+8        Valence Recovery - No recovery           3  -47.890 22.57 143.8
+9        Valence Recovery - No recovery           4   62.250 22.57 143.8
+10       Valence Recovery - No recovery           5    3.018 22.57 143.8
+11 AOAUsefulness         Gradual - Fast           1  -19.470 22.74 140.8
+12 AOAUsefulness         Gradual - Fast           2   35.600 22.74 140.8
+13 AOAUsefulness         Gradual - Fast           3   13.480 22.74 140.8
+14 AOAUsefulness         Gradual - Fast           4  -14.290 22.74 140.8
+15 AOAUsefulness         Gradual - Fast           5  -55.770 22.74 140.8
+   t.ratio  p.value p_holm_across_sessions
+1  -0.8162 0.415700                0.83140
+2  -1.4600 0.146500                0.58610
+3  -0.7713 0.441800                0.83140
+4   2.5720 0.011120                0.05559
+5   1.3320 0.184900                0.58610
+6  -1.0170 0.310600                0.93190
+7   0.2022 0.840000                1.00000
+8  -2.1220 0.035590                0.14230
+9   2.7580 0.006574                0.03287
+10  0.1337 0.893800                1.00000
+11 -0.8563 0.393300                1.00000
+12  1.5660 0.119700                0.47870
+13  0.5926 0.554400                1.00000
+14 -0.6283 0.530800                1.00000
+15 -2.4530 0.015400                0.07700 
+
+surviving Holm across the five sessions: 
+       DV               contrast DayThisTime estimate    SE    df t.ratio
+1 Valence Recovery - No recovery           4    62.25 22.57 143.8   2.758
+   p.value p_holm_across_sessions
+1 0.006574                0.03287 
+
+
+############ B  RQ4 REFIT: WITHIN- VS BETWEEN-PERSON DISPLAY STATE, RANDOM SLOPES ############ 
+Info_within has non-zero variance only where the schedule varies: 
+# A tibble: 5 × 3
+  VisStrategie             sd_within mean_between
+  <fct>                        <dbl>        <dbl>
+1 No reduction                 0              5  
+2 Gradual with recovery        0.754          4.2
+3 Gradual without recovery     1.42           3  
+4 Fast with recovery           1.51           3.4
+5 Fast without recovery        1.61           2.2 
+
+participants contributing WITHIN-person display-state variance: 59 of 73 
+                    DV b_within p_within b_between p_between  b_time p_time
+1                Trust  0.12800 0.016100    0.1840   0.01760  0.1040 0.0309
+2       Predictability  0.07180 0.108000    0.1990   0.01460  0.0224 0.5970
+3       Cognitive load  0.25800 0.198000    0.5590   0.22100 -0.5030 0.0107
+4  Situation awareness  0.32200 0.228000    0.5150   0.27400  0.3690 0.1360
+5     Perceived safety  0.10100 0.136000    0.1060   0.41800  0.1370 0.0271
+6           Usefulness  0.13200 0.000432    0.2120   0.00286  0.0440 0.2070
+7         Satisfaction  0.04180 0.297000    0.1180   0.10700  0.0395 0.2940
+8              Valence -0.06100 0.307000    0.0708   0.50900  0.0361 0.5080
+9              Arousal -0.00622 0.935000   -0.1790   0.17100 -0.0302 0.6530
+10           Dominance  0.01060 0.876000    0.0492   0.75800  0.0221 0.7180
+11           Usability -0.81300 0.374000    0.5700   0.69300  1.8400 0.0385
+   singular p_within_BH p_between_BH p_time_BH
+1     FALSE     0.08850       0.0645     0.106
+2     FALSE     0.37500       0.0645     0.718
+3     FALSE     0.41900       0.4050     0.106
+4     FALSE     0.41900       0.4300     0.299
+5     FALSE     0.37500       0.5750     0.106
+6     FALSE     0.00475       0.0315     0.380
+7     FALSE     0.42200       0.2940     0.463
+8     FALSE     0.42200       0.6220     0.698
+9     FALSE     0.93500       0.3760     0.718
+10    FALSE     0.93500       0.7580     0.718
+11    FALSE     0.45700       0.7580     0.106 
+
+-- how the original (raw InfoLevel, random intercept only) compares -- 
+                    DV b_within p_within_BH b_between p_between_BH
+1                Trust  0.12800     0.08850    0.1840       0.0645
+2       Predictability  0.07180     0.37500    0.1990       0.0645
+3       Cognitive load  0.25800     0.41900    0.5590       0.4050
+4  Situation awareness  0.32200     0.41900    0.5150       0.4300
+5     Perceived safety  0.10100     0.37500    0.1060       0.5750
+6           Usefulness  0.13200     0.00475    0.2120       0.0315
+7         Satisfaction  0.04180     0.42200    0.1180       0.2940
+8              Valence -0.06100     0.42200    0.0708       0.6220
+9              Arousal -0.00622     0.93500   -0.1790       0.3760
+10           Dominance  0.01060     0.93500    0.0492       0.7580
+11           Usability -0.81300     0.45700    0.5700       0.7580
+   b_time_hybrid p_time_hybrid b_info_orig p_info_orig b_time_orig p_time_orig
+1         0.1040         0.106     0.15400    0.001930      0.1210     0.01110
+2         0.0224         0.718     0.10900    0.016500      0.0474     0.21800
+3        -0.5030         0.106     0.18100    0.495000     -0.5550     0.00796
+4         0.3690         0.299     0.43100    0.106000      0.4420     0.07850
+5         0.1370         0.106     0.11900    0.095100      0.1490     0.01520
+6         0.0440         0.380     0.14200    0.000117      0.0512     0.12700
+7         0.0395         0.463     0.07480    0.080200      0.0614     0.09510
+8         0.0361         0.698    -0.01850    0.877000      0.0644     0.21800
+9        -0.0302         0.718    -0.05650    0.531000     -0.0636     0.32400
+10        0.0221         0.718     0.00236    0.969000      0.0166     0.76300
+11        1.8400         0.106    -0.19400    0.878000      2.2500     0.00906 
+
+
+############ C  FORMAL TEST: DO THE SLOPES DIFFER ACROSS DEPENDENT VARIABLES? ############ 
+stacked observations: 4015 (11 DVs x 365) 
+
+omnibus: does each predictor's slope depend on which DV it predicts? 
+Type III Analysis of Variance Table with Satterthwaite's method
+                 Sum Sq Mean Sq NumDF  DenDF F value    Pr(>F)    
+DayC             6.4013  6.4013     1 3190.0 12.0174 0.0005340 ***
+Info_within      7.5289  7.5289     1 3190.0 14.1344 0.0001733 ***
+Info_between     2.1758  2.1758     1   71.0  4.0848 0.0470430 *  
+DV              10.9351  1.0935    10  828.5  2.0529 0.0258878 *  
+DayC:DV         15.7126  1.5713    10 3190.0  2.9498 0.0010735 ** 
+Info_within:DV  10.7604  1.0760    10 3190.0  2.0201 0.0277527 *  
+Info_between:DV  9.5823  0.9582    10  710.0  1.7989 0.0572867 .  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+-- per-DV within-person display-state slopes from the joint model -- 
+                    DV Info_within.trend    SE   df lower.CL upper.CL
+1              Arousal            -0.008 0.048 3190   -0.103    0.086
+2       Cognitive load             0.028 0.048 3190   -0.066    0.122
+3            Dominance             0.000 0.048 3190   -0.094    0.095
+4     Perceived safety             0.092 0.048 3190   -0.002    0.186
+5       Predictability             0.092 0.048 3190   -0.002    0.186
+6         Satisfaction             0.078 0.048 3190   -0.017    0.172
+7  Situation awareness             0.077 0.048 3190   -0.017    0.172
+8                Trust             0.143 0.048 3190    0.049    0.237
+9            Usability            -0.025 0.048 3190   -0.120    0.069
+10          Usefulness             0.164 0.048 3190    0.070    0.258
+11             Valence            -0.041 0.048 3190   -0.135    0.053 
+
+-- per-DV exposure slopes from the joint model -- 
+                    DV DayC.trend    SE   df lower.CL upper.CL
+1              Arousal     -0.023 0.042 3190   -0.105    0.059
+2       Cognitive load     -0.124 0.042 3190   -0.207   -0.042
+3            Dominance      0.010 0.042 3190   -0.072    0.092
+4     Perceived safety      0.112 0.042 3190    0.030    0.194
+5       Predictability      0.033 0.042 3190   -0.049    0.116
+6         Satisfaction      0.066 0.042 3190   -0.016    0.148
+7  Situation awareness      0.081 0.042 3190   -0.001    0.163
+8                Trust      0.114 0.042 3190    0.032    0.197
+9            Usability      0.122 0.042 3190    0.039    0.204
+10          Usefulness      0.053 0.042 3190   -0.029    0.135
+11             Valence      0.038 0.042 3190   -0.044    0.120 
+
+-- the crossover contrast -- 
+   display-clock set : Trust, Predictability, Usefulness 
+   exposure-clock set: Cognitive load, Usability, Perceived safety 
+   NOTE: these groupings were read off the earlier per-DV models, so this 
+   contrast is confirmatory of a pattern found in the same data, not of an 
+   independent hypothesis. It is reported as such. 
+Type III Analysis of Variance Table with Satterthwaite's method
+                   Sum Sq Mean Sq NumDF  DenDF F value   Pr(>F)    
+DayC               4.8612  4.8612     1 1748.0  8.8389 0.002989 ** 
+Info_within        9.3479  9.3479     1 1748.0 16.9969 3.92e-05 ***
+Info_between       3.3650  3.3650     1   71.0  6.1185 0.015772 *  
+Class              4.2167  4.2167     1  438.2  7.6670 0.005863 ** 
+DayC:Class         0.4311  0.4311     1 1748.0  0.7839 0.376076    
+Info_within:Class  3.5572  3.5572     1 1748.0  6.4680 0.011069 *  
+Info_between:Class 4.0738  4.0738     1  363.0  7.4072 0.006809 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+slopes by class: 
+           Class Info_within.trend    SE   df lower.CL upper.CL
+1  display-clock             0.133 0.028 1748    0.078    0.188
+2 exposure-clock             0.032 0.028 1748   -0.024    0.087 
+           Class DayC.trend    SE   df lower.CL upper.CL
+1  display-clock      0.067 0.025 1748    0.019    0.115
+2 exposure-clock      0.036 0.025 1748   -0.012    0.084 
+
+pairwise class contrasts: 
+ contrast                           estimate     SE   df t.ratio p.value
+ (display-clock) - (exposure-clock)    0.101 0.0399 1748   2.543  0.0111
+
+Degrees-of-freedom method: kenward-roger  
+ contrast                           estimate     SE   df t.ratio p.value
+ (display-clock) - (exposure-clock)   0.0308 0.0347 1748   0.885  0.3761
+
+Degrees-of-freedom method: kenward-roger  
+
+
+############ D  EFFECTS THAT WERE NOT ENUMERATED IN THE MANUSCRIPT ############ 
+ALL p < .05 in the rate x recovery family (77 tests): 
+              DV                 Term df1 df2    F        p  peta2    p_BH
+1 Cognitive load          DayThisTime   4 220 7.46 1.18e-05 0.1190 0.00013
+2        Valence Recovery:DayThisTime   4 220 6.32 7.91e-05 0.1030 0.00087
+3   Satisfaction Recovery:DayThisTime   4 220 5.50 3.07e-04 0.0909 0.00169
+4     Usefulness          DayThisTime   4 220 4.72 1.13e-03 0.0790 0.00623
+5     Usefulness     Rate:DayThisTime   4 220 4.55 1.50e-03 0.0764 0.01650
+6      Usability          DayThisTime   4 220 4.09 3.24e-03 0.0692 0.01190
+7          Trust             Recovery   1  55 5.88 1.86e-02 0.0966 0.20000
+8 Predictability     Rate:DayThisTime   4 220 2.52 4.22e-02 0.0438 0.23200
+9 Predictability             Recovery   1  55 4.32 4.25e-02 0.0728 0.20000 
+
+ALL p < .05 in the main omnibus family (77 tests): 
+                   DV                     Term df1 df2     F        p  peta2
+1      Cognitive load              DayThisTime   4 252 10.60 6.37e-08 0.1430
+2           Usability              DayThisTime   4 252  5.59 2.49e-04 0.0816
+3          Usefulness              DayThisTime   4 252  5.51 2.86e-04 0.0805
+4        Satisfaction VisStrategie:DayThisTime  16 252  2.13 7.62e-03 0.1190
+5          Usefulness VisStrategie:DayThisTime  16 252  2.04 1.14e-02 0.1150
+6 Situation awareness              DayThisTime   4 252  2.90 2.25e-02 0.0440
+7           Usability                 VisModal   1  63  4.68 3.42e-02 0.0692
+8          Usefulness             VisStrategie   4  63  2.66 4.09e-02 0.1440
+9             Arousal              DayThisTime   4 252  2.53 4.09e-02 0.0386
+      p_BH
+1 7.01e-07
+2 1.05e-03
+3 1.05e-03
+4 6.25e-02
+5 6.25e-02
+6 6.19e-02
+7 2.03e-01
+8 2.76e-01
+9 9.00e-02 
+
+honest omnibus test count: 77 (main) + 77 (rate x recovery) = 154 
+
+-- post-hoc for the withdrawal-schedule main effect on Usefulness -- 
+ contrast                                          estimate       SE df t.ratio
+ No reduction - Gradual with recovery              36.73571 32.43881 63   1.132
+ No reduction - Gradual without recovery           94.48750 30.79108 63   3.069
+ No reduction - Fast with recovery                 60.39048 32.43881 63   1.862
+ No reduction - Fast without recovery              69.97321 31.29451 63   2.236
+ Gradual with recovery - Gradual without recovery  57.75179 31.29451 63   1.845
+ Gradual with recovery - Fast with recovery        23.65476 32.91705 63   0.719
+ Gradual with recovery - Fast without recovery     33.23750 31.78997 63   1.046
+ Gradual without recovery - Fast with recovery    -34.09702 31.29451 63  -1.090
+ Gradual without recovery - Fast without recovery -24.51429 30.10675 63  -0.814
+ Fast with recovery - Fast without recovery         9.58274 31.78997 63   0.301
+ p.value
+  1.0000
+  0.0317
+  0.5385
+  0.2601
+  0.5385
+  1.0000
+  1.0000
+  1.0000
+  1.0000
+  1.0000
+
+Results are averaged over the levels of: VisModal, DayThisTime 
+Degrees-of-freedom method: kenward-roger 
+P value adjustment: holm method for 10 tests  
+
+
+############ E  ATTENTION CHECKS AND PLAYBACK CHECK ############ 
+attention-check items answered: 1193 
+# A tibble: 5 × 4
+  item             n passed pass_rate
+  <chr>        <int>  <int>     <dbl>
+1 AC001[AC01]    303    284      93.7
+2 AC002[AC01X]   271    271     100  
+3 AC003[AC01X]   268    254      94.8
+4 AC004[AC01X]   263    247      93.9
+5 AC005[AC01X]    88     84      95.5 
+
+overall item-level pass rate: 95.6% 
+participants with at least one failed item: 21 of 138 
+failed items
+  0   1   2   4  11  15 
+117  15   2   2   1   1  
+
+-- playback check: what values does VideoKorrekt actually take? -- 
+
+  Y 
+500  
+Sessions are retained on non-missingness of this field. Every non-missing 
+value is 'Y', so no retained session carries a failing value -- but no 
+session was excluded BY the check either. Both facts belong in the paper. 
+
+
+############ F  DIFFERENTIAL ATTRITION BY CONDITION ############ 
+      VisModal             VisStrategie enrolled completed rate
+1  A3_Baseline                     <NA>       18        11 61.1
+2           AR             No reduction       18         8 44.4
+3           AR    Gradual with recovery        7         6 85.7
+4           AR Gradual without recovery       15         6 40.0
+5           AR       Fast with recovery       14         6 42.9
+6           AR    Fast without recovery       12         8 66.7
+7          LED             No reduction       11         6 54.5
+8          LED    Gradual with recovery       12         7 58.3
+9          LED Gradual without recovery       13        12 92.3
+10         LED       Fast with recovery        8         7 87.5
+11         LED    Fast without recovery       11         7 63.6 
+
+completion by withdrawal schedule: 
+              VisStrategie enrolled completed rate
+1             No reduction       29        14 48.3
+2    Gradual with recovery       19        13 68.4
+3 Gradual without recovery       28        18 64.3
+4       Fast with recovery       22        13 59.1
+5    Fast without recovery       23        15 65.2
+6                     <NA>       18        11 61.1 
+
+	Pearson's Chi-squared test
+
+data:  table(enrol$VisStrategie, enrol$completed)
+X-squared = 2.7135, df = 5, p-value = 0.7441
+ 
+
+completion by modality: 
+     VisModal enrolled completed rate
+1 A3_Baseline       18        11 61.1
+2          AR       66        34 51.5
+3         LED       55        39 70.9 
+
+	Pearson's Chi-squared test
+
+data:  table(enrol$VisModal, enrol$completed)
+X-squared = 4.7229, df = 2, p-value = 0.09428
+ 
+
+
+############ G  ELEMENT RANKINGS BY MODALITY ############ 
+rank by element and modality: 
+  element   AR  LED
+1   EgoTr 3.15 2.85
+2   LocHa 2.21 2.85
+3   MovOb 3.59 4.28
+4   PedIn 3.97 3.59
+5   PedRe 3.74 3.44
+6   TrajO 4.35 4.00 
+
+Mann-Whitney per element, AR vs LED, Holm-corrected: 
+  element      p   M_AR  M_LED p_holm
+1   EgoTr 0.3488 3.1471 2.8462 1.0000
+2   LocHa 0.1002 2.2059 2.8462 0.5010
+3   MovOb 0.0689 3.5882 4.2821 0.4134
+4   PedIn 0.2820 3.9706 3.5897 1.0000
+5   PedRe 0.3514 3.7353 3.4359 1.0000
+6   TrajO 0.3295 4.3529 4.0000 1.0000 
+
+Spearman correlation between the two modalities' mean rank orders: 
+
+	Spearman's rank correlation rho
+
+data:  w$AR and w$LED
+S = 12.679, p-value = 0.1731
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.6377481 
+ 
+
+agreement between the two elicitation methods (retention rating vs rank): 
+
+	Spearman's rank correlation rho
+
+data:  j$M and j$mean_rank
+S = 68, p-value = 0.01667
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.9428571 
+ 
+
+
+############ H  IMMERSION (TUI) STABILITY ############ 
+# A tibble: 5 × 3
+    Day     M    SD
+  <dbl> <dbl> <dbl>
+1     1  15.6  5.23
+2     2  15.0  5.86
+3     3  15.0  5.99
+4     4  14.7  5.7 
+5     5  14.6  6.46 
+Analysis of Variance of Aligned Rank Transformed Data
+
+Table Type: Analysis of Deviance Table (Type III Wald F tests with Kenward-Roger df) 
+Model: Mixed Effects (lmer)
+Response: art(tui_score)
+
+                                           F Df Df.res    Pr(>F)   
+1 VisModal                          0.085293  1     63 0.7712089   
+2 VisStrategie                      5.159281  4     63 0.0011662 **
+3 DayThisTime                       1.417264  4    252 0.2286721   
+4 VisModal:VisStrategie             0.412786  4     63 0.7987857   
+5 VisModal:DayThisTime              0.626213  4    252 0.6442155   
+6 VisStrategie:DayThisTime          1.763222 16    252 0.0365147  *
+7 VisModal:VisStrategie:DayThisTime 1.066600 16    252 0.3877936   
+---
+Signif. codes:   0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1  
+
+immersion by modality: 
+# A tibble: 2 × 3
+  VisModal     M    SD
+  <fct>    <dbl> <dbl>
+1 AR        14.8  5.17
+2 LED       15.1  6.38 
+
+
+############ I  COLLINEARITY OF DISPLAY STATE AND SESSION ############ 
+r(InfoLevel, session) over the realised data = -0.602 
+VIF for the two-predictor model             = 1.568 
+r(Info_within, session)                     = -0.764 
+r(Info_between, session)                    = 0 
+# A tibble: 5 × 4
+    Day distinct_states   min   max
+  <dbl>           <int> <dbl> <dbl>
+1     1               1     5     5
+2     2               3     3     5
+3     3               3     1     5
+4     4               5     1     5
+5     5               3     1     5 
+
+
+DONE. Log: results/addendum_log.txt 

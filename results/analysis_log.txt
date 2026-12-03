@@ -1,0 +1,25 @@
+
+
+############ 0  DATA PREPARATION ############ 
+CSV files read: 11 
+participants started      : 137 
+completed all 5 sessions  : 84  (61.3%) 
+  in the 2x5 factorial    : 73  (365 observations) 
+  in the baseline group   : 11  (55 observations) 
+sessions completed by dropouts: 
+
+ 1  2  3  4 
+38  6  6  3  
+# A tibble: 10 × 4
+   VisModal VisStrategie             participants   obs
+   <fct>    <fct>                           <int> <int>
+ 1 AR       No reduction                        8    40
+ 2 AR       Gradual with recovery               6    30
+ 3 AR       Gradual without recovery            6    30
+ 4 AR       Fast with recovery                  6    30
+ 5 AR       Fast without recovery               8    40
+ 6 LED      No reduction                        6    30
+ 7 LED      Gradual with recovery               7    35
+ 8 LED      Gradual without recovery           12    60
+ 9 LED      Fast with recovery                  7    35
+10 LED      Fast without recovery               7    35 

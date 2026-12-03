@@ -1,0 +1,4 @@
+"Grouping","InfoWithin_ValComp","InfoWithin_EffFlu","InfoWithin_Diff","InfoWithin_SE","InfoWithin_t","InfoWithin_p","Exposure_ValComp","Exposure_EffFlu","Exposure_Diff","Exposure_SE","Exposure_t","Exposure_p"
+"6-DV set (Trust+Pred+Use vs. -TLX+SUS+Safety)",0.115,-0.006,0.12,0.032,3.81,0.000146,0.055,0.107,-0.052,0.028,-1.9,0.0579
+"4-DV pure set (Pred+Use vs. -TLX+SUS, excl. Trust & Safety)",0.114,-0.041,0.155,0.038,4.07,5.19e-05,0.034,0.114,-0.08,0.033,-2.4,0.0165
+"2-DV title pair (Usefulness vs. -TLX only)",0.161,-0.031,0.192,0.083,2.32,0.0211,0.051,0.123,-0.071,0.072,-0.99,0.325

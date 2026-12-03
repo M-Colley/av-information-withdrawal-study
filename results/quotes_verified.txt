@@ -1,0 +1,51 @@
+P75 | LED/Gradual/Recovery | visualizationOpinion
+Die Visualisierung der Trajektorie des eigenen Fahrzeugs fand ich sehr schlecht, da man immer erst gesehen hat, dass das Fahrzeug die Richtung ändern wird, wenn es bereits anfängt, abzubiegen. Der rosa Punkt sollte hier etwas dem Auto "vorraus" sein, sodass man schon vorher sieht was passieren wird. Gut fand ich die Darstellung von anderen Fahrzeugen und Fußgängern, da es einem versichert, dass das System diese tatsächlich erkannt hat. Die Intention ist hierbei nicht so wichtig, aber durchaus wünschenswert. Insgesamt würde ich bestimmte Visualisierungen hervorheben, z.B. sollten kritische Fahrzeuge größer dargestellt werden, da die kleinen gelben Punkte leicht untergehen können.
+
+P81 | AR/None/Always on | desiredImprovement
+Ich hätte gerne, dass mein Fahrzeug blinkt.
+
+P80 | LED/Gradual/No recovery | visualizationOpinion
+Die Anzeige, wo sich mein Fahrzeug hinbewegen wird, ging meiner Meinung nach nicht weit genug in die Zukunft, sondern hat eher widergespiegelt, wie es sich gerade bewegt. Ich finde, es sollte einen besseren Überblick geben, wo es wirklich in einer Sekunde oder so etwas hinwill. Da wären zum Beispiel Blinker nicht schlecht. Außerdem war die Anzeige über alle sich bewegenden Objekte zu viel auf einmal. Andererseits fand ich die LEDs, welche den Objekten gefolgt sind, sehr gut, da sie die Aufmerksamkeit auf das Objekt selbst richten und nicht nochmal die ganze Umgebung separat darstellen (Wie der Teslaautopilot auf dem Display). Das fungiert dann eher wie ein HUD und der "Fahrer" muss nicht komplett woanders hinschauen, um seine Umgebung zu untersuchen.
+
+P08 | LED/Gradual/No recovery | visualizationOpinion
+Zu viele Visualisierungen gleichzeitig extrem negativ, da man nicht weiß, was das Fahrzeug mitteilen möchte und viele Informationen nicht immer relevant waren in einer bestimmten Fahrsituation. Informationen darüber, dass etwas Außergewöhnliches passiert und erkannt wurde (z.b. Unfall) aber unbedingt wichtig für das Sicherheitsempfinden.
+
+P02 | LED/Fast/Recovery | visualizationOpinion
+Wenn alle Lichter leuchten, war ich sehr unruhig und nervös. Ich würde die Lichter beschränken und eindeutiger zuweisen. Die verschiedenen Blautöne musste ich zunächst Googlen, damit ich einen Unterschied erkennen konnte. Außerdem war die Beschreibung verwirrend, weil öfters Fußgänger vorkamen und gefühlt jedes mal ein anderen Farbton in der Beschreibung hatten. Außerdem sollte klar beschrieben werden, wann die obere und wann die untere LED Leiste leuchtet bzw. konkrete Funktionen / Visualisierungskategorien zuordnen. Und eine offene Frage habe ich auch: Wieso blinkt das Auto nicht? Bei einer STelle im Video biegt das Auto links ab und die Trajektorie des Autos zeigt das erst super spät an (erst beim Abbiegen). Wie soll das andere Auto das erkennen, wenn das nicht autonom unterwegs ist?
+
+P24 | AR/Gradual/Recovery | visualizationOpinion
+Gut: - Zu sehen, was das Auto als Objekte und Personen erkannt hat und wohin es fahren wird Schlecht: - Die vollständige Verfärbung von Autos und Objekten ist zu viel und "hässlich". Sprich, es passt einfach nicht ins Bild, wenn die Sicht von roten und blauen Feldern gefüllt wird. Extremes BEispiel: Eine Fußgängerzone, durch die man (warum auch immer) muss. Dann ist ja quasi alles rot und man sieht nichts von der Stadt oder Gefahren, die nicht von sich bewegenden Dingen und Personen ausgeht (bspw. Barrieren)
+
+P78 | LED/Gradual/No recovery | visualizationOpinion
+Ich finde für die Visualisierungslichter wurden viel zu viele verschiedene Farben eingesetzt, was es sehr schwer gemacht hat die jeweilige Bedeutung nachzuvollziehen, auch weil z.B. für Lichter für Fußgänger oder Lichter für andere Fahrzeuge jeweils kein geteiltes Farbschema verwendet wurde.
+
+P28 | LED/None/Always on | visualizationOpinion
+Ich denke man hätte den Fußgängern eine andere Farbe geben sollen. Rot sollte immer benutzt werden wenn eine mögliche Gefahr droht.
+
+P45 | AR/Fast/Recovery | visualizationOpinion
+Schlecht finde ich das manchmal überhaupt keine Visulisierung statt fand irgendwie muss ich nachvollziehen können warum macht die KI jetzt dies und jenes in dem Moment habe ich ja vielleicht einen anderen Wissensstand als die KI. Sehr gut fand ich als der Unfall statt fand da wurde sehr gut und deutlich dargestellt was und wieso gerade los ist. Auch fand ich gut als die Fußgänger und Autos farblich markiert wurden das hat mir mehr ein verständniss dafür gegeben was die KI ,,sieht''
+
+P62 | LED/Gradual/No recovery | desiredImprovement
+Ich würde mich sicherer fühlen, wenn das Lenkrad "bereit zum benutzern" wäre :) Vor allem an den letzten Tagen wurden weder Fussgänger noch andere Fahrzeuge angezeigt. Das wäre mir wichtig um mich sicherer zu fühlen. Damit zeigt das Auto, dass es die Umwelt erkennt.
+
+P21 | LED/Gradual/No recovery | desiredImprovement
+In den Videos, in denen überhaupt nichts angezeigt wurde, habe ich mich nicht so sicher gefühlt. Im ersten Video, in dem wirklich alles angezeigt wurde, habe ich mich anfangs überfordert gefühlt. Ich kann mir aber vorstellen, dass man sich nach ein paar Fahrten an die verschiedenen Anzeigen gewöhnt. Irritiert hat mich, dass das Fahrzeug an der Unfallstelle mit dem brennenden Fahrzeug einfach vorbeigefahren ist. Vorstellbar wäre zumindest, dass das Fahrzeug einen Notruf absetzt und den Unfall meldet. Wäre ich selbst gefahren, hätte ich auf jeden Fall in sicherem Abstand angehalten und versucht zu helfen. Eine frühere Anzeige der Richtungsänderung wäre gut, um nicht erst in letzter Sekunde zu sehen, wohin das Fahrzeug fährt. Außerdem hat mich irritiert, dass das Fahrzeug am Schluss über eine doppelt durchgezogene Linie fährt, um zu parken und dass auf der Autobahn alle Fahrzeuge rechts überholt wurden. Ich könnte es mir auch vorstellen, dass es hilfreich ist, wenn das Fahrzeug die dazugehörigen Verkehrsschilder anzeigt, z. B. an einer Kreuzung an dem es Vorfahrt hat, das Vorfahrtsschild oder im umgekehrten Fall, z. B. das Vorfahrt achten Schild.
+
+P33 | AR/Fast/No recovery | visualizationOpinion
+Nach den ersten Visualisierungen wurden keine Fußgänger bzw. sich bewegenden Objekte mehr markiert. Das halte ich aber für die nützlichste Funktion.
+
+P39 | A3_Baseline/None/Always on | visualizationOpinion
+Die 360 Grad Visualisierung war soweit großartig. Allerdings das permanente Oszillieren des Fahrzeuges in der Fahrbahn hat mir Sorgen gemacht. Ich nahm anfangs an, dies wäre ein Fehler des Fahrverhaltens, denke aber mittlerweile, dass dies der Visualisierung geschuldet war. Vielleicht sollte man Fahrzeuge nehmen, welche im europäischen Raum üblich gewesen wären.
+
+P17 | AR/Gradual/Recovery | visualizationOpinion
+Ich mochte die Trajektorie, allerdings hätte ich es besser gefunden, wenn die eigene Trajektorie länger gewesen wäre um besser zu sehen, welchen weg das Fahrzeug nimmt. Ich gehe davon aus, dass das eigene Fahrzeug die eigene Route und damit die Trajektorie kennen sollte. Die Einfärbungen (rot/blau) empfand ich als zu penetrant. Da ich insgesamt nicht in der Lage war einzugreifen, frage ich mich nach dem Sinn der Visualisierungen. Selbst wenn das Auto einen fußgänger nicht erkennen würde und mir das bewusst wäre, könnte ich nichts tun
+
+P10 | LED/Fast/No recovery | desiredImprovement
+Die Möglichkeit, das Auto trotzdem selbst zu steuern. z.B. eine Bremse, die trotzdem funktioniert.
+
+P26 | LED/Gradual/Recovery | desiredImprovement
+Die aktuellen Visualisierungen decken fördern bereits sehr gut mein Sicherheitsgefühl. Es gibt jedoch wenige Anpassungen, die man vornehmen könnte. Die wichtigste Änderung wäre, dass man selbst einstellen kann, wie diese Visualisierungen aussehen, wann diese sichtbar sind, und in welcher Kombination diese auftreten können.
+
+P23 | LED/Fast/No recovery | visualizationOpinion
+Ich hatte während der Fahrten keinen Index für das jeweilige Licht. Bei vielen Objekten war es zu unüberschaubar. Die Visualisierung der Intention des eigenen Fahrzeugs möchte ich nicht im Display haben. Eigentlich hätte ich gerne alle Visualisierungen auf einem Screen und nicht in einem Leuchtband.
+

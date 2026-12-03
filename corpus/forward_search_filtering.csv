@@ -1,0 +1,45 @@
+"Erklärung:
+Für die Forward-Search wurden in Sysrev 427 Arbeiten nach einem Teil der definierten Kriterien gelabelt.
+Um die Anzahl an vollständig zu labelnden Arbeiten zu reduzieren, wurden die folgenden Filterungen vorgenommen.
+Die einzelnen Filterungen sind als oder-Verbindungen zu verstehen (also z.B. Arbeiten aus dem Jahr 2022 ODER 2021, etc.).
+Allerdings mussten die Filterungen einzeln gemacht werden, da die Filter in Sysrev nur als und-Verbindungen funktionieren.
+
+Für die folgenden Filterungen wurden ausschließlich die Labels ""Year of publication"", ""Topic"" und ""New and own empirical study conducted"" (yes) verwendet.
+Bei Topic werden zunächst nur die Kategorien ""Internal communication"" und ""take-over-related topic"" verwendet.
+Die Paper der Kategorie ""Other"" werden in einem weiteren Durchlauf nochmal separat betrachtet und, falls als relevant eingestuft, auch verwendet.
+
+Unter ""Anzahl"" sieht man die Anzahl an Artikeln, die der konkreten Kombination aus Filterkategorien entsprechen.
+
+Unter ""Mehrfachnennung bei ""Topic"" NICHT erlaubt bzw. rausgefiltert, d.h. Dublikate NICHT enthalten"" wurden jeweils einfach alle
+anderen möglichen Topics ausgeschlossen, um keine Dublikate zu haben. Insgesamt wurden dadurch 71 Dublikate ausgeschlossen.",,,,,,,,,,
+"Mehrfachnennung bei ""Topic"" erlaubt bzw. nicht rausgefiltert, d.h. Dublikate enthalten",,,,,,,,,,
+Year of publication,"Topic (die genannte
+Kategorie und evtl. andere)",Anzahl,,,,Summen:,,,,
+2022,Internal communication,21,,,,2022 + (Internal communication ODER take-over-related topic):,42,,,
+2021,Internal communication,32,,,,2022 + 2021 + (Internal communication ODER take-over-related topic):,133,,,
+2020,Internal communication,31,,,,2022 + 2021 + 2020 + (Internal communication ODER take-over-related topic):,205,,,
+2019,Internal communication,,,,,,,,,
+2018,Internal communication,,,,,,,,,
+2017,Internal communication,,,,,,,,,
+2022,take-over-related topic,21,,,,,,,,
+2021,take-over-related topic,59,,,,,,,,
+2020,take-over-related topic,41,,,,,,,,
+2019,take-over-related topic,,,,,,,,,
+2018,take-over-related topic,,,,,,,,,
+2017,take-over-related topic,,,,,,,,,
+"Mehrfachnennung bei ""Topic"" NICHT erlaubt bzw. rausgefiltert, d.h. Dublikate NICHT enthalten",,,,,,,,,,
+Year of publication,"Topic (ausschließlich
+die genannte Kategorie)",Anzahl,,,,Summen:,,Anzahl an Dublikaten:,,
+2022,Internal communication,16,,,,2022 + (Internal communication ODER take-over-related topic):,33,9,,
+2021,Internal communication,23,,,,2022 + 2021 + (Internal communication ODER take-over-related topic):,109,24,,
+2020,Internal communication,20,,,,2022 + 2021 + 2020 + (Internal communication ODER take-over-related topic):,167,38,,
+2019,Internal communication,,,,,,,,,
+2018,Internal communication,,,,,"2022 + 2021 + 2020 + ausschließlich topic ""other""",0 + 5 + 4 = 9,,,
+2017,Internal communication,,,,,,,,,
+,,,,,,,,Dublikate insgesamt:,,
+2022,take-over-related topic,17,,,,,,71,,
+2021,take-over-related topic,53,,,,,,,,
+2020,take-over-related topic,38,,,,,,,,
+2019,take-over-related topic,,,,,,,,,
+2018,take-over-related topic,,,,,,,,,
+2017,take-over-related topic,,,,,,,,,

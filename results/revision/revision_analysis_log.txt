@@ -1,0 +1,202 @@
+
+
+############ 1. DEDUPLICATED ATTRITION & ATTENTION CHECKS (N=137) ############ 
+Total enrolled (deduplicated): 137 | Total completed: 84 
+      VisModal             VisStrategie enrolled completed completion_pct
+1  A3_Baseline                     <NA>       18        11           61.1
+2           AR       Fast with recovery       14         6           42.9
+3           AR    Fast without recovery       12         8           66.7
+4           AR    Gradual with recovery        7         6           85.7
+5           AR Gradual without recovery       14         6           42.9
+6           AR             No reduction       18         8           44.4
+7          LED       Fast with recovery        8         7           87.5
+8          LED    Fast without recovery       11         7           63.6
+9          LED    Gradual with recovery       11         7           63.6
+10         LED Gradual without recovery       13        12           92.3
+11         LED             No reduction       11         6           54.5 
+
+Attrition across the 5 factorial withdrawal schedules (n=119, df=4): 
+
+	Pearson's Chi-squared test
+
+data:  table(enrol_fact$VisStrategie, enrol_fact$completed)
+X-squared = 3.502, df = 4, p-value = 0.4776
+ 
+Attrition across all 6 arms including Baseline (N=137, df=5): 
+
+	Pearson's Chi-squared test
+
+data:  table(enrol_clean$VisStrategie, enrol_clean$completed, useNA = "ifany")
+X-squared = 3.5013, df = 5, p-value = 0.6232
+ 
+Attrition across AR vs. LED (n=119, df=1, uncorrected Pearson chi2): 
+
+	Pearson's Chi-squared test
+
+data:  table(enrol_fact$VisModal, enrol_fact$completed)
+X-squared = 4.933, df = 1, p-value = 0.02635
+ 
+
+Deduplicated attention checks: 1187 items across 137 participants; pass rate = 95.5% 
+Participants failing >=1 item: 21 of 137 
+failed_items
+  0   1   2   4  11  15 
+116  15   2   2   1   1  
+
+
+############ 2. SCALE RELIABILITIES (SESSION 1 INDEPENDENT N=84 VS. POOLED) ############ 
+                                   Scale         Metric Session1_N84
+1                   Trust (TiA, 2 items) Spearman-Brown        0.892
+2          Predictability (TiA, 4 items) Cronbach alpha        0.758
+3             Perceived safety (4 items) Cronbach alpha        0.918
+4     Usefulness (van der Laan, 5 items) Cronbach alpha        0.759
+5   Satisfaction (van der Laan, 4 items) Cronbach alpha        0.812
+6               Immersion (TUI, 4 items) Cronbach alpha        0.821
+7  Usability (short German SUS, 6 items) Cronbach alpha        0.777
+8         SART Demand subscale (3 items) Cronbach alpha        0.745
+9         SART Supply subscale (4 items) Cronbach alpha        0.548
+10 SART Understanding subscale (2 items) Spearman-Brown        0.185
+   Pooled_420obs
+1          0.907
+2          0.835
+3          0.923
+4          0.807
+5          0.853
+6          0.898
+7          0.732
+8          0.790
+9          0.643
+10         0.260 
+
+
+############ 3. RC2: ROBUSTNESS OF WITHIN-PERSON DISPLAY STATE ON USEFULNESS ############ 
+                                                    Specification
+1                  Primary hybrid (linear session, all factorial)
+2          RC2a: Categorical session FE (absorbs Session-3 crash)
+3                    RC2b-1: Excluding Session 3 (linear session)
+4            RC2b-2: Excluding Session 3 (categorical session FE)
+5         RC2c-1: Excluding restoration subgroup (linear session)
+6 RC2c-2: Excluding restoration subgroup (categorical session FE)
+7        Subgroup: Restoration participants only (linear session)
+  n_participants n_obs r_within_session VIF_within b_within SE_within CI95_low
+1             73   365           -0.764       2.40    0.132     0.037    0.059
+2             73   365           -0.764       2.56    0.103     0.038    0.028
+3             73   292           -0.825       3.14    0.182     0.049    0.087
+4             73   292           -0.825       3.39    0.154     0.051    0.053
+5             47   235           -0.789       2.65    0.104     0.048    0.011
+6             47   235           -0.789       2.93    0.138     0.051    0.038
+7             26   130           -0.717       2.06    0.163     0.061    0.044
+  CI95_high t_within p_within b_between p_between
+1     0.204     3.56 0.000432     0.212   0.00286
+2     0.177     2.69 0.007640     0.205   0.00383
+3     0.277     3.75 0.000240     0.239   0.00310
+4     0.255     3.00 0.003210     0.232   0.00410
+5     0.198     2.19 0.030500     0.205   0.00495
+6     0.237     2.70 0.008080     0.214   0.00350
+7     0.282     2.68 0.008720     0.247   0.43500 
+
+
+############ 4. CORRECTED JOINT / CROSSOVER MODEL (SIGN-ALIGNED + OCCASION RE) ############ 
+                                                     Grouping
+1               6-DV set (Trust+Pred+Use vs. -TLX+SUS+Safety)
+2 4-DV pure set (Pred+Use vs. -TLX+SUS, excl. Trust & Safety)
+3                  2-DV title pair (Usefulness vs. -TLX only)
+  InfoWithin_ValComp InfoWithin_EffFlu InfoWithin_Diff InfoWithin_SE
+1              0.115            -0.006           0.120         0.032
+2              0.114            -0.041           0.155         0.038
+3              0.161            -0.031           0.192         0.083
+  InfoWithin_t InfoWithin_p Exposure_ValComp Exposure_EffFlu Exposure_Diff
+1         3.81     1.46e-04            0.055           0.107        -0.052
+2         4.07     5.19e-05            0.034           0.114        -0.080
+3         2.32     2.11e-02            0.051           0.123        -0.071
+  Exposure_SE Exposure_t Exposure_p
+1       0.028      -1.90     0.0579
+2       0.033      -2.40     0.0165
+3       0.072      -0.99     0.3250 
+
+
+############ 5. RC3: RESTORATION ESTIMATES WITH 95% CIs AND BAYES FACTORS ############ 
+             DV    Rate Session State_Rec State_NoRec n_Rec M_Rec SD_Rec
+1  Satisfaction    Fast       3         5           1    13  0.33   0.89
+2  Satisfaction    Fast       4         3           1    13  0.69   0.74
+3  Satisfaction    Fast       5         1           1    13  0.71   0.90
+4  Satisfaction Gradual       3         5           3    13  0.62   0.75
+5  Satisfaction Gradual       4         4           2    13  1.06   0.54
+6  Satisfaction Gradual       5         3           1    13  0.63   1.03
+7       Valence    Fast       3         5           1    13  4.15   1.34
+8       Valence    Fast       4         3           1    13  5.31   1.11
+9       Valence    Fast       5         1           1    13  5.00   1.47
+10      Valence Gradual       3         5           3    13  4.38   1.12
+11      Valence Gradual       4         4           2    13  5.38   0.77
+12      Valence Gradual       5         3           1    13  5.15   1.14
+   n_NoRec M_NoRec SD_NoRec  Diff CI95_low CI95_high     W p_Wilcoxon   BF10
+1       15    0.47     0.56 -0.14    -0.73      0.46  89.5      0.722   0.39
+2       15    0.32     0.62  0.38    -0.16      0.91 139.0      0.053   0.78
+3       15    0.28     0.71  0.43    -0.21      1.07 127.0      0.176   0.74
+4       18    0.32     0.72  0.30    -0.26      0.85 143.0      0.305   0.54
+5       18   -0.11     0.82  1.17     0.67      1.67 204.0      0.000 187.02
+6       18    0.06     0.75  0.58    -0.12      1.28 161.0      0.079   1.15
+7       15    4.67     0.98 -0.51    -1.45      0.42  72.0      0.219   0.59
+8       15    4.67     0.98  0.64    -0.18      1.46 127.0      0.166   0.93
+9       15    4.87     1.06  0.13    -0.89      1.15 100.5      0.901   0.36
+10      18    4.39     1.38  0.00    -0.92      0.92 111.5      0.825   0.34
+11      18    3.89     1.41  1.50     0.69      2.31 188.5      0.003  20.25
+12      18    4.56     1.04  0.60    -0.23      1.43 155.0      0.119   0.81
+   BF01
+1  2.57
+2  1.29
+3  1.36
+4  1.84
+5  0.01
+6  0.87
+7  1.71
+8  1.07
+9  2.75
+10 2.91
+11 0.05
+12 1.24 
+
+
+############ 6. RC4: MENTAL DEMAND TRAJECTORIES (INTERFACE VS. ROUTE FAMILIARITY) ############ 
+LMM Growth-Curve Interaction (HasDisplay x Session): 
+Type III Analysis of Variance Table with Satterthwaite's method
+                Sum Sq Mean Sq NumDF DenDF F value  Pr(>F)  
+HasDisplay      18.301  18.301     1    82  2.8413 0.09567 .
+DayC            11.076  11.076     1    82  1.7196 0.19341  
+HasDisplay:DayC 33.410  33.410     1    82  5.1871 0.02536 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+ HasDisplay            DayC.trend    SE df lower.CL upper.CL
+ No display (Baseline)      0.182 0.351 82   -0.516    0.880
+ Visualized                -0.675 0.136 82   -0.946   -0.404
+
+Degrees-of-freedom method: kenward-roger 
+Confidence level used: 0.95  
+ contrast                           estimate    SE df t.ratio p.value
+ No display (Baseline) - Visualized    0.857 0.376 82   2.278  0.0254
+
+Degrees-of-freedom method: kenward-roger  
+
+Non-parametric ART Interaction (HasDisplay x DayThisTime): 
+Analysis of Variance of Aligned Rank Transformed Data
+
+Table Type: Analysis of Deviance Table (Type III Wald F tests with Kenward-Roger df) 
+Model: Mixed Effects (lmer)
+Response: art(TLX)
+
+                                F Df Df.res     Pr(>F)    
+1 HasDisplay             0.057951  1     82 0.81036474    
+2 DayThisTime            4.792898  4    328 0.00090471 ***
+3 HasDisplay:DayThisTime 1.991566  4    328 0.09550210   .
+---
+Signif. codes:   0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1  
+
+DONE. Revision tables saved in: results/revision 
+
+
+############ 7. REGENERATE CLEAN PUBLICATION FIGURES (plots/ & figures/) ############ 
+Saved plots/tlx_interaction.pdf and figures/tlx_interaction.pdf (6.4 x 3.0 in) 
+Saved plots/usefulness_interaction.pdf and figures/usefulness_interaction.pdf (4.8 x 3.1 in) 
+Saved plots/satisfying_interaction.pdf and figures/satisfying_interaction.pdf (4.8 x 3.1 in) 
+Saved plots/event_locked.pdf and figures/event_locked.pdf (7.0 x 2.7 in) 
+Saved plots/element_preferences.pdf and figures/element_preferences.pdf (6.2 x 2.5 in) 

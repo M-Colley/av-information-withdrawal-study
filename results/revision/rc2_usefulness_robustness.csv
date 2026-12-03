@@ -1,0 +1,8 @@
+"Specification","n_participants","n_obs","r_within_session","VIF_within","b_within","SE_within","CI95_low","CI95_high","t_within","p_within","b_between","p_between"
+" Primary hybrid (linear session, all factorial)",73,365,-0.764,2.4,0.132,0.037,0.059,0.204,3.56,0.000432,0.212,0.00286
+"RC2a: Categorical session FE (absorbs Session-3 crash)",73,365,-0.764,2.56,0.103,0.038,0.028,0.177,2.69,0.00764,0.205,0.00383
+"RC2b-1: Excluding Session 3 (linear session)",73,292,-0.825,3.14,0.182,0.049,0.087,0.277,3.75,0.00024,0.239,0.0031
+"RC2b-2: Excluding Session 3 (categorical session FE)",73,292,-0.825,3.39,0.154,0.051,0.053,0.255,3,0.00321,0.232,0.0041
+"RC2c-1: Excluding restoration subgroup (linear session)",47,235,-0.789,2.65,0.104,0.048,0.011,0.198,2.19,0.0305,0.205,0.00495
+"RC2c-2: Excluding restoration subgroup (categorical session FE)",47,235,-0.789,2.93,0.138,0.051,0.038,0.237,2.7,0.00808,0.214,0.0035
+"Subgroup: Restoration participants only (linear session)",26,130,-0.717,2.06,0.163,0.061,0.044,0.282,2.68,0.00872,0.247,0.435
