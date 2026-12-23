@@ -27,7 +27,8 @@ scripts <- c(
   "analysis/01_primary_analysis.R",
   "analysis/02_addendum_models.R",
   "analysis/03_revision_models.R",
-  "analysis/04_publication_figures.R"
+  "analysis/04_publication_figures.R",
+  "analysis/05_corpus_summary.R"
 )
 
 for (sc in scripts) {

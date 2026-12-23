@@ -1,0 +1,36 @@
+% Figure 1 of the paper: flow of the structured corpus analysis.
+% Build: pdflatex corpus_flow.tex  (single ACM column, 7 pt minimum text size)
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\begin{document}
+\fontsize{7.6}{9.2}\selectfont
+\begin{tikzpicture}[
+  node distance=3.6mm and 7mm,
+  box/.style={draw, rounded corners=1.5pt, align=left, text width=36mm, inner sep=3pt},
+  ex/.style={draw, dashed, align=left, text width=32mm, inner sep=3pt},
+  ar/.style={-{Latex[length=1.6mm]}}]
+\node[box] (i1) {\textbf{Initial search}\\Google Scholar, ResearchGate\\24 records included};
+\node[box, below=of i1] (f1) {\textbf{Forward citation search}\\on the 24 initial papers};
+\node[ex, right=of f1] (f2) {Excluded:\\12 borderline, 6 duplicates};
+\node[box, below=of f1] (f3) {118 records included};
+\node[box, below=of f3] (b1) {\textbf{Backward citation search}\\1398 references screened};
+\node[ex, right=of b1] (b2) {Excluded:\\1378 published before 2021};
+\node[box, below=of b1] (b3) {20 assessed, 0 included};
+\node[box, below=of b3] (r1) {\textbf{142 records} (24 + 118 + 0)};
+\node[ex, right=of r1] (r2) {Duplicate records merged};
+\node[box, below=of r1, fill=black!7] (tot) {\textbf{Corpus: 127 publications}};
+\draw[ar] (i1) -- (f1);
+\draw[ar] (f1) -- (f2);
+\draw[ar] (f1) -- (f3);
+\draw[ar] (f3) -- (b1);
+\draw[ar] (b1) -- (b2);
+\draw[ar] (b1) -- (b3);
+\draw[ar] (b3) -- (r1);
+\draw[ar] (r1) -- (r2);
+\draw[ar] (r1) -- (tot);
+\end{tikzpicture}
+\end{document}

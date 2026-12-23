@@ -1,5 +1,7 @@
 # =============================================================================
-#  Regenerate CHI 2027 Revision Figures & Two-Sided Effect-Size CIs
+#  Regenerate CHI 2027 Figures 4 to 7 & Two-Sided Effect-Size CIs
+#  Sizes match the two-column ACM format: 3.33 in (column), 7.0 in (page width);
+#  smallest text 7 pt at print size
 #  Appended to / sourced alongside analysis/03_revision_models.R
 # =============================================================================
 
@@ -52,8 +54,11 @@ d <- d |> left_join(SCHEDULE, by = c("VisStrategie", "Day")) |>
 dir.create("plots", showWarnings = FALSE)
 dir.create("figures", showWarnings = FALSE)
 
-OKABE <- c("#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00")
-theme_chi <- theme_minimal(base_size = 9.5) +
+# Arial resolves to a metric-compatible font (e.g. Liberation Sans) where it is not installed
+FONT <- "Arial"
+TXT  <- 7 / .pt   # 7 pt annotations
+update_geom_defaults("text", list(family = FONT, size = TXT))
+theme_chi <- theme_minimal(base_size = 8, base_family = FONT) +
   theme(
     panel.grid.minor = element_blank(),
     panel.grid.major.x = element_line(colour = "grey92"),
@@ -61,15 +66,20 @@ theme_chi <- theme_minimal(base_size = 9.5) +
     legend.position = "bottom",
     legend.margin = margin(t = 0, b = 0),
     legend.box.margin = margin(t = -4, b = 0),
-    axis.title = element_text(face = "bold", size = 9.5),
-    strip.text = element_text(face = "bold", size = 9.5),
-    plot.margin = margin(t = 6, r = 8, b = 4, l = 6)
+    legend.text = element_text(size = 7),
+    legend.key.width = unit(16, "pt"),
+    legend.key.height = unit(9, "pt"),
+    axis.title = element_text(face = "bold", size = 8),
+    axis.text = element_text(size = 7, colour = "grey25"),
+    strip.text = element_text(face = "bold", size = 8),
+    plot.margin = margin(t = 3, r = 4, b = 2, l = 3)
   )
 
 save_both <- function(filename, plot_obj, w, h) {
-  ggsave(file.path("plots", filename), plot_obj, width = w, height = h, device = cairo_pdf)
-  ggsave(file.path("figures", filename), plot_obj, width = w, height = h, device = cairo_pdf)
-  cat("Saved plots/", filename, "and figures/", filename, sprintf("(%.1f x %.1f in)\n", w, h))
+  # Render once and copy: a second rendering would draw new bootstrap samples
+  ggsave(file.path("figures", filename), plot_obj, width = w, height = h, device = cairo_pdf, family = FONT)
+  file.copy(file.path("figures", filename), file.path("plots", filename), overwrite = TRUE)
+  cat("Saved plots/", filename, "and figures/", filename, sprintf("(%.2f x %.2f in)\n", w, h))
 }
 
 # --- FIGURE 4: Mental Demand (TLX) -- Primary Contrast + Schedule Breakdown ---
@@ -77,36 +87,36 @@ tlx_3arm <- filtered_df |>
   mutate(Group = factor(case_when(
     VisStrategie == "No reduction" ~ "Constant full display (n=14)",
     VisModal == "A3_Baseline"      ~ "No-display baseline (n=11)",
-    TRUE                           ~ "Withdrawal schedules (n=59)"
-  ), levels = c("Constant full display (n=14)", "Withdrawal schedules (n=59)", "No-display baseline (n=11)")))
+    TRUE                           ~ "Withdrawal (n=59)"
+  ), levels = c("Constant full display (n=14)", "Withdrawal (n=59)", "No-display baseline (n=11)")))
 
 p_tlx <- ggplot(tlx_3arm, aes(x = Day, y = TLX, colour = Group, shape = Group, linetype = Group)) +
   annotate("rect", xmin = 2.65, xmax = 3.35, ymin = -Inf, ymax = Inf, fill = "grey90", alpha = 0.7) +
-  annotate("text", x = 3, y = 16.4, label = "S3 crash", size = 2.8, colour = "grey30", fontface = "italic") +
-  stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.16, linewidth = 0.55,
-               position = position_dodge(width = 0.24)) +
-  stat_summary(fun = mean, geom = "line", linewidth = 0.85,
-               position = position_dodge(width = 0.24)) +
-  stat_summary(fun = mean, geom = "point", size = 2.3,
-               position = position_dodge(width = 0.24)) +
+  annotate("text", x = 3, y = 15, label = "S3 crash", colour = "grey30", fontface = "italic") +
+  stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.2, linewidth = 0.4,
+               position = position_dodge(width = 0.34), show.legend = FALSE) +
+  stat_summary(fun = mean, geom = "line", linewidth = 0.6,
+               position = position_dodge(width = 0.34)) +
+  stat_summary(fun = mean, geom = "point", size = 1.6,
+               position = position_dodge(width = 0.34)) +
   # Supported session decline bracket
   annotate("segment", x = 1, xend = 5, y = 17.6, yend = 17.6, colour = "grey20", linewidth = 0.45) +
   annotate("segment", x = 1, xend = 1, y = 17.1, yend = 17.6, colour = "grey20", linewidth = 0.45) +
   annotate("segment", x = 5, xend = 5, y = 17.1, yend = 17.6, colour = "grey20", linewidth = 0.45) +
-  annotate("text", x = 3, y = 18.25,
-           label = "Visualized session decline: p_BH < .001 (S1 > S4, S5); slope vs. baseline: p = .025",
-           size = 2.75, colour = "grey15") +
+  annotate("text", x = 3, y = c(20.5, 18.9), parse = TRUE, colour = "grey15",
+           label = c("'Visualized session decline (S1 > S4, S5): '*italic(p)[BH]*' < .001'",
+                     "'Slope vs. baseline: '*italic(p)*' = .025'")) +
   scale_colour_manual(values = c("#0072B2", "#D55E00", "grey35")) +
   scale_shape_manual(values = c(16, 17, 4)) +
   scale_linetype_manual(values = c("solid", "dashed", "dotted")) +
   scale_x_continuous(breaks = 1:5, labels = paste0("S", 1:5)) +
   scale_y_continuous(breaks = seq(4, 18, 2)) +
-  coord_cartesian(ylim = c(3.5, 19.0)) +
-  labs(x = "Session", y = "Mental demand (NASA-TLX, 1-20)") +
+  coord_cartesian(ylim = c(3.5, 21.0)) +
+  labs(x = "Session", y = "Mental demand (NASA-TLX, 1\u201320)") +
   theme_chi +
-  guides(colour = guide_legend(nrow = 1))
+  guides(colour = guide_legend(nrow = 2, byrow = TRUE))
 
-save_both("tlx_interaction.pdf", p_tlx, w = 6.4, h = 3.0)
+save_both("tlx_interaction.pdf", p_tlx, w = 3.33, h = 2.75)
 
 # --- FIGURE 5a & 5b: Faceted by Withdrawal Rate (Gradual vs. Fast) with State Labels ---
 build_faceted_acc <- function(dv_col, ylab_txt, ylims, add_s4_annot = FALSE) {
@@ -133,24 +143,24 @@ build_faceted_acc <- function(dv_col, ylab_txt, ylims, add_s4_annot = FALSE) {
   p <- ggplot(sub_red, aes(x = Day, y = .data[[dv_col]], colour = RecLabel, shape = RecLabel, linetype = RecLabel)) +
     annotate("rect", xmin = 2.65, xmax = 3.35, ymin = -Inf, ymax = Inf, fill = "grey90", alpha = 0.7) +
     geom_line(data = ref_df, aes(x = Day, y = M, colour = RecLabel, linetype = RecLabel, group = 1),
-              linewidth = 0.7) +
-    stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.16, linewidth = 0.5,
-                 position = position_dodge(width = 0.24), show.legend = FALSE) +
-    stat_summary(fun = mean, geom = "line", linewidth = 0.85,
-                 position = position_dodge(width = 0.24)) +
-    stat_summary(fun = mean, geom = "point", size = 2.1,
-                 position = position_dodge(width = 0.24)) +
+              linewidth = 0.55) +
+    stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.22, linewidth = 0.4,
+                 position = position_dodge(width = 0.34), show.legend = FALSE) +
+    stat_summary(fun = mean, geom = "line", linewidth = 0.6,
+                 position = position_dodge(width = 0.34)) +
+    stat_summary(fun = mean, geom = "point", size = 1.6,
+                 position = position_dodge(width = 0.34)) +
     geom_text(data = state_lbls,
-              aes(x = Day + ifelse(RecLabel == "Restored at S3", -0.15, 0.15),
+              aes(x = Day + ifelse(RecLabel == "Restored at S3", -0.24, 0.24),
                   y = ylims[1] + 0.06, label = paste0("[", InfoLevel, "]"), colour = RecLabel),
-              size = 2.2, show.legend = FALSE) +
+              show.legend = FALSE) +
     facet_wrap(~ RateFacet, nrow = 1) +
     scale_colour_manual(values = c("Restored at S3" = "#009E73", "Not restored" = "#D55E00", "Constant full" = "grey40"), drop = FALSE) +
     scale_shape_manual(values = c("Restored at S3" = 16, "Not restored" = 15, "Constant full" = NA), drop = FALSE) +
     scale_linetype_manual(values = c("Restored at S3" = "solid", "Not restored" = "dashed", "Constant full" = "dotted"), drop = FALSE) +
     scale_x_continuous(breaks = 1:5, labels = paste0("S", 1:5)) +
     coord_cartesian(ylim = ylims) +
-    labs(x = "Session ([1]-[5] = display state)", y = ylab_txt) +
+    labs(x = "Session ([1] to [5] = display state)", y = ylab_txt) +
     theme_chi +
     guides(colour = guide_legend(nrow = 1))
 
@@ -158,20 +168,20 @@ build_faceted_acc <- function(dv_col, ylab_txt, ylims, add_s4_annot = FALSE) {
     ann_df <- data.frame(
       RateFacet = factor(c("Gradual withdrawal", "Fast withdrawal"),
                          levels = c("Gradual withdrawal", "Fast withdrawal")),
-      Day = c(4, 4.5), y = c(1.52, 1.52),
-      txt = c("S4: p < .001", "S4 & S5: ns")
+      Day = c(4, 4.35), y = c(1.52, 1.52),
+      txt = c("'S4: '*italic(p)*' < .001'", "'S4 and S5: n.s.'")
     )
     p <- p + geom_text(data = ann_df, aes(x = Day, y = y, label = txt),
-                       inherit.aes = FALSE, size = 2.5, colour = "grey20", fontface = "italic")
+                       inherit.aes = FALSE, colour = "grey20", parse = TRUE)
   }
   p
 }
 
-p_use <- build_faceted_acc("AOAUsefulness", "Usefulness (-2 to +2)", c(-0.82, 1.55), add_s4_annot = FALSE)
-p_sat <- build_faceted_acc("AOASatisfying", "Satisfaction (-2 to +2)", c(-0.82, 1.62), add_s4_annot = TRUE)
+p_use <- build_faceted_acc("AOAUsefulness", "Usefulness (\u22122 to +2)", c(-0.82, 1.55), add_s4_annot = FALSE)
+p_sat <- build_faceted_acc("AOASatisfying", "Satisfaction (\u22122 to +2)", c(-0.82, 1.62), add_s4_annot = TRUE)
 
-save_both("usefulness_interaction.pdf", p_use, w = 4.8, h = 3.1)
-save_both("satisfying_interaction.pdf", p_sat, w = 4.8, h = 3.1)
+save_both("usefulness_interaction.pdf", p_use, w = 3.45, h = 2.45)
+save_both("satisfying_interaction.pdf", p_sat, w = 3.45, h = 2.45)
 
 # --- FIGURE 6: Event-Locked Change (1x4 horizontal row, compact & annotated) ---
 DVS_SUB <- tribble(
@@ -189,7 +199,7 @@ evt <- d |> filter(Day %in% 2:4) |>
   left_join(DVS_SUB, by = "var") |>
   pivot_longer(c(onset, after), names_to = "window", values_to = "delta") |>
   mutate(
-    window = factor(window, levels = c("onset", "after"), labels = c("S2->S3\n(event)", "S3->S4\n(after)")),
+    window = factor(window, levels = c("onset", "after"), labels = c("S2 \u2192 S3\n(event)", "S3 \u2192 S4\n(after)")),
     label  = factor(label, levels = c("Predictability", "Usefulness", "Satisfaction", "Valence")),
     Recovery = factor(Recovery, levels = c("Always on", "Recovery", "No recovery"),
                       labels = c("Constant full", "Restored", "Not restored"))
@@ -199,20 +209,20 @@ sig_evt <- data.frame(
   label = factor(c("Predictability", "Usefulness", "Satisfaction", "Valence"),
                  levels = c("Predictability", "Usefulness", "Satisfaction", "Valence")),
   x = c(2, 2, 2, 2),
-  y = c(0.88, 0.88, 0.88, 1.85),
-  txt = c("ns", "ns", "Restored > Not:\np_adj < .001", "Restored > Not:\np_adj < .001")
+  y = c(0.92, 0.92, 0.98, 2.05),
+  txt = c("'n.s.'", "'n.s.'", rep("atop('Restored > not:', italic(p)[Holm]*' < .001')", 2))
 )
 
 p_evt <- ggplot(evt, aes(x = window, y = delta, colour = Recovery, shape = Recovery, group = Recovery)) +
   geom_hline(yintercept = 0, colour = "grey65", linetype = "dashed", linewidth = 0.45) +
-  stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.18, linewidth = 0.5,
+  stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.18, linewidth = 0.4,
+               position = position_dodge(width = 0.34), show.legend = FALSE) +
+  stat_summary(fun = mean, geom = "line", linewidth = 0.6,
                position = position_dodge(width = 0.34)) +
-  stat_summary(fun = mean, geom = "line", linewidth = 0.75,
-               position = position_dodge(width = 0.34)) +
-  stat_summary(fun = mean, geom = "point", size = 2.1,
+  stat_summary(fun = mean, geom = "point", size = 1.7,
                position = position_dodge(width = 0.34)) +
   geom_text(data = sig_evt, aes(x = x, y = y, label = txt),
-            inherit.aes = FALSE, size = 2.45, colour = "grey15", lineheight = 0.9) +
+            inherit.aes = FALSE, colour = "grey15", parse = TRUE) +
   facet_wrap(~ label, nrow = 1, scales = "free_y") +
   scale_colour_manual(values = c("#0072B2", "#009E73", "#D55E00")) +
   scale_shape_manual(values = c(16, 17, 15)) +
@@ -220,16 +230,16 @@ p_evt <- ggplot(evt, aes(x = window, y = delta, colour = Recovery, shape = Recov
   labs(x = NULL, y = "Consecutive-session change") +
   theme_chi
 
-save_both("event_locked.pdf", p_evt, w = 7.0, h = 2.7)
+save_both("event_locked.pdf", p_evt, w = 7.0, h = 2.3)
 
 # --- FIGURE 7: Element Retention Preferences (Compact & Annotated) ---
 elem_labels <- c(
-  "VisItemsXY[VisLocHazard]"        = "Hazard location (removed 4th)",
-  "VisItemsXY[VisTrajectoryEgo]"    = "Ego trajectory (removed 3rd)",
-  "VisItemsXY[VisPedRec]"           = "Pedestrian recognition (removed 1st)",
-  "VisItemsXY[VisMovingObjects]"    = "Moving objects (removed 1st)",
-  "VisItemsXY[VisPedIntent]"        = "Pedestrian intention (removed 2nd)",
-  "VisItemsXY[VisTrajectoryOthers]" = "Other vehicles' paths (removed 2nd)"
+  "VisItemsXY[VisLocHazard]"        = "Hazard location\n(removed 4th)",
+  "VisItemsXY[VisTrajectoryEgo]"    = "Ego trajectory\n(removed 3rd)",
+  "VisItemsXY[VisPedRec]"           = "Pedestrian recognition\n(removed 1st)",
+  "VisItemsXY[VisMovingObjects]"    = "Moving objects\n(removed 1st)",
+  "VisItemsXY[VisPedIntent]"        = "Pedestrian intention\n(removed 2nd)",
+  "VisItemsXY[VisTrajectoryOthers]" = "Other vehicles' paths\n(removed 2nd)"
 )
 pref_raw <- filtered_df |> filter(!is.na(`VisItemsXY[VisLocHazard]`)) |>
   select(PROLIFICID, all_of(names(elem_labels)))
@@ -241,7 +251,7 @@ pref_sum <- pref_raw |>
   summarise(M = mean(y, na.rm = TRUE), pct = round(100 * mean(y > 0, na.rm = TRUE)), .groups = "drop") |>
   arrange(M) |>
   mutate(
-    sig = c("ns", "*", "***", "***", "***", "***"),
+    sig = c("n.s.", "*", "***", "***", "***", "***"),
     annot = sprintf("%d%% keep (%s)", pct, sig)
   )
 
@@ -255,16 +265,17 @@ pref_long <- pref_raw |>
 
 p_pref <- ggplot(pref_long, aes(x = Element, y = y, colour = Highlight)) +
   geom_hline(yintercept = 0, colour = "grey60", linetype = "dashed", linewidth = 0.5) +
-  stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.22, linewidth = 0.65) +
-  stat_summary(fun = mean, geom = "point", size = 2.6) +
+  stat_summary(fun.data = mean_cl_boot, geom = "errorbar", width = 0.25, linewidth = 0.5) +
+  stat_summary(fun = mean, geom = "point", size = 1.9) +
   geom_text(data = pref_sum |> mutate(Element = factor(Element, levels = pref_sum$Element)),
-            aes(x = Element, y = 1.92, label = annot), inherit.aes = FALSE,
-            size = 2.65, hjust = 1, colour = "grey20") +
-  coord_flip(ylim = c(-0.5, 1.98)) +
+            aes(x = Element, y = 2.65, label = annot), inherit.aes = FALSE,
+            hjust = 1, colour = "grey20") +
+  coord_flip(ylim = c(-0.35, 2.65)) +
   scale_colour_manual(values = c("Aligned" = "#0072B2", "Mismatch" = "#D55E00"), guide = "none") +
-  scale_y_continuous(breaks = c(-0.5, 0, 0.5, 1.0, 1.5),
-                     labels = c("-0.5", "0 (neutral)", "+0.5", "+1.0", "+1.5")) +
-  labs(x = NULL, y = "Post-study retention rating (-2 = remove, +2 = keep; n = 73)") +
-  theme_chi
+  scale_y_continuous(breaks = c(0, 0.5, 1.0, 1.5),
+                     labels = c("0", "+0.5", "+1.0", "+1.5")) +
+  labs(x = NULL, y = "Retention rating (\u22122 = remove, +2 = keep)") +
+  theme_chi +
+  theme(panel.grid.major.y = element_blank())
 
-save_both("element_preferences.pdf", p_pref, w = 6.2, h = 2.5)
+save_both("element_preferences.pdf", p_pref, w = 3.33, h = 2.5)

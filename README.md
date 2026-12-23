@@ -1,6 +1,8 @@
 # Mental Demand Declines while Perceived Usefulness Tracks Display Content: Open Data, Analysis Pipeline, Corpus, and Stimuli
 
-Companion open-science repository for *"Mental Demand Declines while Perceived Usefulness Tracks Display Content: A Five-Session Study of Information Withdrawal in Automated Vehicles"* (manuscript under anonymous peer review).
+Companion open-science repository for:
+
+> Mark Colley, Jonas Neumayer, Pascal Jansen, Carina Manger, and Andreas Riener. 2027. Mental Demand Declines while Perceived Usefulness Tracks Display Content: A Five-Session Study of Information Withdrawal in Automated Vehicles. In *Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems (CHI '27)*. ACM, New York, NY, USA. https://doi.org/10.1145/3856830.3877153
 
 Executing `Rscript run_all.R` from the repository root reproduces every descriptive statistic, Aligned Rank Transform (ART) model, linear mixed-effects growth curve, Bayes factor, hybrid Mundlak model, targeted robustness specification, and publication PDF figure directly from the de-identified raw survey exports.
 
@@ -8,16 +10,17 @@ Executing `Rscript run_all.R` from the repository root reproduces every descript
 
 | Path | Description |
 |---|---|
-| `run_all.R` | Single-command master script running the complete four-stage R pipeline (`01` to `04`). |
+| `run_all.R` | Single-command master script running the complete five-stage R pipeline (`01` to `05`). |
 | `analysis/01_primary_analysis.R` | Data preparation, scale construction, omnibus ART models, growth curves, Bayes factors, element preferences, and free-text export. |
 | `analysis/02_addendum_models.R` | Holm cross-session simple-effect contrasts, hybrid Mundlak models, dropout/attrition checks, and immersion models. |
 | `analysis/03_revision_models.R` | Deduplicated cell attrition (`N=137`), Session-1 vs. pooled reliabilities, six Usefulness robustness models, reconciled Session 3--5 restoration tables, baseline trajectory comparisons, and sign-aligned (`-TLX`) joint models. |
 | `analysis/04_publication_figures.R` | Two-sided 95% confidence intervals on partial $\eta^2_p$ and publication PDF figures (`Figures 4` to `7`). |
+| `analysis/05_corpus_summary.R` | Number of publications per corpus category and their share of the 127 corpus publications (`Tables 2`, `10`, and `11`). |
 | `data/raw/*.csv` | De-identified raw LimeSurvey session exports across all 11 experimental cells (`P01`--`P84` completers, `D01`--`D53` dropouts). |
 | `data/codebook.md` | Variable dictionary, scale formulas, and de-identification documentation. |
-| `corpus/` | Labeled 142-publication structured corpus (`corpus_categorized_papers.csv`, `corpus_categories_summary.csv`, `forward_search_filtering.csv`, and `corpus_references.bib`). |
+| `corpus/` | Labeled structured corpus of 127 unique publications (`corpus_categorized_papers.csv`, `corpus_categories_summary.csv`, `forward_search_filtering.csv`, and `corpus_references.bib`). The searches returned 142 records; 127 publications remain after duplicate records were merged. The labels are also available in [Sysrev](https://www.sysrev.com/u/8251/p/120101). |
 | `results/` | Pre-computed CSV result tables (`results/tables/` and `results/revision/`), LaTeX result macros, and de-identified free-text exports. |
-| `figures/` | Publication-ready vector PDF plots (`tlx_interaction.pdf`, `usefulness_interaction.pdf`, `satisfying_interaction.pdf`, `event_locked.pdf`, `element_preferences.pdf`). |
+| `figures/` | Vector PDF figures of the paper (`corpus_flow.pdf`, `tlx_interaction.pdf`, `usefulness_interaction.pdf`, `satisfying_interaction.pdf`, `event_locked.pdf`, `element_preferences.pdf`). `figures/source/corpus_flow.tex` is the source of Figure 1. |
 | `stimuli/screenshots/` | All 21 Unity $360^\circ$ simulation screenshots from the main text and Appendix D. |
 
 ## Reproducing All Results and Figures
