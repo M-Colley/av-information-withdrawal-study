@@ -7,4 +7,4 @@ This folder contains all 21 first-person screenshots from the Unity $360^\circ$ 
 - `CenterDisplay.png`, `HUD_SpeedLimitSign100.png`, `HUD_AccidentAhead.png`, `Dashboard.png`, `DownwardViewPassenger.png`, `ForwardViewPassenger.png`: Cabin interior and basic status indicators retained in State 1 across all visualized schedules (Figures 8 to 13).
 - `LocationOfHazard_*`, `EgoTrajectory_*`, `PedestrianRecognition_*`, `PedestrianIntention_*`, `TrajectoryOthers_*`, `NonDangerousMovingObjects_*`: Paired LED and AR renderings of all six transparency elements (Figures 14 to 25).
 
-Full-length uncompressed $360^\circ$ ride video renders exceed anonymous review repository size limits and will be archived on Zenodo/OSF under CC-BY-4.0 upon publication.
+The full-length $360^\circ$ ride videos exceed the size limits of this repository and will be archived on Zenodo or OSF under CC-BY-4.0.
