@@ -3,43 +3,47 @@ participants: 73   observations: 365
 
 ############ A  RATE/RECOVERY SIMPLE EFFECTS, HOLM-CORRECTED ACROSS SESSIONS ############ 
               DV               contrast DayThisTime estimate    SE    df
-1  AOASatisfying Recovery - No recovery           1  -18.490 22.66 145.6
-2  AOASatisfying Recovery - No recovery           2  -33.080 22.66 145.6
-3  AOASatisfying Recovery - No recovery           3  -17.480 22.66 145.6
-4  AOASatisfying Recovery - No recovery           4   58.280 22.66 145.6
-5  AOASatisfying Recovery - No recovery           5   30.190 22.66 145.6
-6        Valence Recovery - No recovery           1  -22.970 22.57 143.8
-7        Valence Recovery - No recovery           2    4.565 22.57 143.8
-8        Valence Recovery - No recovery           3  -47.890 22.57 143.8
-9        Valence Recovery - No recovery           4   62.250 22.57 143.8
-10       Valence Recovery - No recovery           5    3.018 22.57 143.8
-11 AOAUsefulness         Gradual - Fast           1  -19.470 22.74 140.8
-12 AOAUsefulness         Gradual - Fast           2   35.600 22.74 140.8
-13 AOAUsefulness         Gradual - Fast           3   13.480 22.74 140.8
-14 AOAUsefulness         Gradual - Fast           4  -14.290 22.74 140.8
-15 AOAUsefulness         Gradual - Fast           5  -55.770 22.74 140.8
-   t.ratio  p.value p_holm_across_sessions
-1  -0.8162 0.415700                0.83140
-2  -1.4600 0.146500                0.58610
-3  -0.7713 0.441800                0.83140
-4   2.5720 0.011120                0.05559
-5   1.3320 0.184900                0.58610
-6  -1.0170 0.310600                0.93190
-7   0.2022 0.840000                1.00000
-8  -2.1220 0.035590                0.14230
-9   2.7580 0.006574                0.03287
-10  0.1337 0.893800                1.00000
-11 -0.8563 0.393300                1.00000
-12  1.5660 0.119700                0.47870
-13  0.5926 0.554400                1.00000
-14 -0.6283 0.530800                1.00000
-15 -2.4530 0.015400                0.07700 
+1  AOASatisfying Recovery - No recovery           1    9.677 22.22 148.9
+2  AOASatisfying Recovery - No recovery           2   -2.882 22.22 148.9
+3  AOASatisfying Recovery - No recovery           3   13.950 22.22 148.9
+4  AOASatisfying Recovery - No recovery           4   89.110 22.22 148.9
+5  AOASatisfying Recovery - No recovery           5   57.050 22.22 148.9
+6        Valence Recovery - No recovery           1    6.168 22.30 144.7
+7        Valence Recovery - No recovery           2   30.430 22.30 144.7
+8        Valence Recovery - No recovery           3  -21.490 22.30 144.7
+9        Valence Recovery - No recovery           4   81.090 22.30 144.7
+10       Valence Recovery - No recovery           5   24.830 22.30 144.7
+11 AOAUsefulness         Gradual - Fast           1  -13.650 22.51 136.8
+12 AOAUsefulness         Gradual - Fast           2   31.380 22.51 136.8
+13 AOAUsefulness         Gradual - Fast           3   13.410 22.51 136.8
+14 AOAUsefulness         Gradual - Fast           4  -13.570 22.51 136.8
+15 AOAUsefulness         Gradual - Fast           5  -49.110 22.51 136.8
+   t.ratio   p.value p_holm_across_sessions
+1   0.4355 6.638e-01               1.000000
+2  -0.1297 8.970e-01               1.000000
+3   0.6280 5.310e-01               1.000000
+4   4.0100 9.561e-05               0.000478
+5   2.5680 1.122e-02               0.044890
+6   0.2766 7.825e-01               0.801900
+7   1.3650 1.745e-01               0.698100
+8  -0.9637 3.368e-01               0.801900
+9   3.6360 3.835e-04               0.001918
+10  1.1140 2.673e-01               0.801900
+11 -0.6063 5.453e-01               1.000000
+12  1.3940 1.656e-01               0.662400
+13  0.5957 5.524e-01               1.000000
+14 -0.6028 5.476e-01               1.000000
+15 -2.1810 3.087e-02               0.154400 
 
 surviving Holm across the five sessions: 
-       DV               contrast DayThisTime estimate    SE    df t.ratio
-1 Valence Recovery - No recovery           4    62.25 22.57 143.8   2.758
-   p.value p_holm_across_sessions
-1 0.006574                0.03287 
+             DV               contrast DayThisTime estimate    SE    df t.ratio
+1 AOASatisfying Recovery - No recovery           4    89.11 22.22 148.9   4.010
+2 AOASatisfying Recovery - No recovery           5    57.05 22.22 148.9   2.568
+3       Valence Recovery - No recovery           4    81.09 22.30 144.7   3.636
+    p.value p_holm_across_sessions
+1 9.561e-05               0.000478
+2 1.122e-02               0.044890
+3 3.835e-04               0.001918 
 
 
 ############ B  RQ4 REFIT: WITHIN- VS BETWEEN-PERSON DISPLAY STATE, RANDOM SLOPES ############ 
