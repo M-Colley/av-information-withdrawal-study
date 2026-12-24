@@ -46,6 +46,7 @@ capt <- function(e) { o <- capture.output(print(e)); say(paste(o, collapse = "\n
 main <- readLines(file.path("analysis", "01_primary_analysis.R"))
 stop_at <- grep("^# 1  ATTENTION CHECKS", main)[1]
 prep_env <- new.env()
+prep_env$PREP_ONLY <- TRUE
 suppressWarnings(suppressMessages(
   eval(parse(text = paste(main[1:(stop_at - 3)], collapse = "\n")), envir = prep_env)))
 for (n in c("d", "filtered_df", "only_baseline", "reduction_only", "main_df",
