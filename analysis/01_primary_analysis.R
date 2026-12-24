@@ -158,7 +158,7 @@ names(main_df)[names(main_df) == "SAM1[SQ001]"] <- "Arousal"
 names(main_df)[names(main_df) == "SAM2[SQ001]"] <- "Dominance"
 
 # --- completers / dropouts ----------------------------------------------------
-sess_counts <- main_df |> group_by(PROLIFICID) |> summarise(n = n(), .groups = "drop")
+sess_counts <- main_df |> group_by(PROLIFICID) |> summarise(n = n_distinct(DayThisTime), .groups = "drop")
 completers  <- sess_counts$PROLIFICID[sess_counts$n >= 5]
 dropouts_df <- main_df |> filter(!PROLIFICID %in% completers)
 
@@ -233,7 +233,11 @@ DVS <- tribble(
 
 # dropout bias: first-session scores of completers vs. participants who left
 first_comp <- d |> filter(Day == 1)
-first_drop <- dropouts_df |> filter(DayThisTime == 1, VisModal != "A3_Baseline")
+# (two of them have a first session in two conditions: use the one in their most
+#  frequent condition, as the attrition table in 03 does)
+first_drop <- dropouts_df |> add_count(PROLIFICID, VisModal, VisStrategie, name = "n_condition") |>
+  filter(DayThisTime == 1, VisModal != "A3_Baseline") |>
+  slice_max(n_condition, by = PROLIFICID, with_ties = FALSE)
 say("dropouts with a usable first session: ", nrow(first_drop))
 drop_tab <- lapply(DVS$var, function(v) {
   a <- first_comp[[v]]; b <- first_drop[[v]]
