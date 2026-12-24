@@ -9,7 +9,7 @@ completed all 5 sessions  : 84  (61.3%)
 sessions completed by dropouts: 
 
  1  2  3  4 
-38  6  6  3  
+38  7  6  2  
 # A tibble: 10 × 4
    VisModal VisStrategie             participants   obs
    <fct>    <fct>                           <int> <int>
