@@ -31,6 +31,7 @@ two_sided_eta(rr |> filter(p < .05) |> arrange(p), "RATE x RECOVERY")
 main_src <- readLines(file.path("analysis", "01_primary_analysis.R"))
 stop_at <- grep("^# 1  ATTENTION CHECKS", main_src)[1]
 prep_env <- new.env()
+prep_env$PREP_ONLY <- TRUE
 suppressWarnings(suppressMessages(
   eval(parse(text = paste(main_src[1:(stop_at - 3)], collapse = "\n")), envir = prep_env)
 ))
