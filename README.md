@@ -31,7 +31,7 @@ Tested with R 4.6.1 using standard CRAN packages only (zero external GitHub depe
 install.packages(c(
   "dplyr", "tidyr", "readr", "purrr", "ggplot2",
   "ARTool", "emmeans", "lme4", "lmerTest",
-  "psych", "BayesFactor", "FSA", "see", "effectsize"
+  "psych", "BayesFactor", "FSA", "see", "effectsize", "Hmisc"
 ))
 ```
 
