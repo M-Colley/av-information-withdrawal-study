@@ -10,7 +10,7 @@
 required_pkgs <- c(
   "dplyr", "tidyr", "readr", "purrr", "ggplot2",
   "ARTool", "emmeans", "lme4", "lmerTest",
-  "psych", "BayesFactor", "FSA", "see", "effectsize"
+  "psych", "BayesFactor", "FSA", "see", "effectsize", "Hmisc"
 )
 missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing_pkgs) > 0) {
