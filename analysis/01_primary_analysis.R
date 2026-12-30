@@ -21,7 +21,8 @@ dir.create(OUT, showWarnings = FALSE)
 dir.create(file.path(OUT, "tables"), showWarnings = FALSE)
 dir.create("plots", showWarnings = FALSE)
 
-LOG <- file.path(OUT, "analysis_log.txt")
+# 02 to 04 evaluate the data preparation of this script with PREP_ONLY set
+LOG <- if (exists("PREP_ONLY", inherits = FALSE)) tempfile() else file.path(OUT, "analysis_log.txt")
 cat("", file = LOG)
 say <- function(...) { txt <- paste0(...); cat(txt, "\n"); cat(txt, "\n", file = LOG, append = TRUE) }
 hdr <- function(x) say("\n\n############ ", x, " ############")
