@@ -49,7 +49,7 @@ prep_env <- new.env()
 suppressWarnings(suppressMessages(
   eval(parse(text = paste(main[1:(stop_at - 3)], collapse = "\n")), envir = prep_env)))
 for (n in c("d", "filtered_df", "only_baseline", "reduction_only", "main_df",
-            "dropouts_df", "sess_counts", "attention"))
+            "dropouts_df", "sess_counts", "attention", "session_contrasts"))
   assign(n, get(n, envir = prep_env))
 
 # DVS is defined further down in the main script, after the prep block we ran
@@ -94,10 +94,8 @@ hdr("A  RATE/RECOVERY SIMPLE EFFECTS, HOLM-CORRECTED ACROSS SESSIONS")
 simple_effects <- function(dv, fac) {
   f <- as.formula(paste0("`", dv, "` ~ Rate * Recovery * DayThisTime + (1|PROLIFICID)"))
   m <- art(f, data = droplevels(reduction_only))
-  em <- emmeans(artlm(m, paste0(fac, ":DayThisTime")),
-                as.formula(paste0("pairwise ~ ", fac, " | DayThisTime")))
-  con <- as.data.frame(em$contrasts)
-  # one contrast per session stratum -> emmeans' own adjustment does nothing.
+  con <- session_contrasts(m, paste0(fac, ":DayThisTime"))
+  # The five p values are unadjusted here.
   # Correct across the five sessions, which is the actual family.
   con$p_holm_across_sessions <- p.adjust(con$p.value, "holm")
   con$DV <- dv

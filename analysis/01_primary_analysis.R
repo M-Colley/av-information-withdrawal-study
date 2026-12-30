@@ -35,6 +35,18 @@ mac <- function(name, value) assign(name, value, envir = MACROS)
 fmtp <- function(p) if (is.na(p)) "NA" else if (p < .001) "$<$.001" else sub("^0", "", sprintf("%.3f", p))
 fmt  <- function(x, d = 2) sprintf(paste0("%.", d, "f"), x)
 
+# Contrast of a two-level factor within each session; term is "<factor>:DayThisTime".
+# These are comparisons between cells, so they need ART-C via art.con(). The ranks
+# behind artlm() have both main effects removed (ARTool, vignette "art-contrasts").
+session_contrasts <- function(m, term) {
+  as.data.frame(art.con(m, term, method = "revpairwise", adjust = "none")) |>
+    separate_wider_regex(contrast, c(a = ".*", ",", DayThisTime = ".*", " - ",
+                                     b = ".*", ",", day_b = ".*")) |>
+    filter(DayThisTime == day_b) |>
+    mutate(contrast = paste(a, "-", b), .before = 1) |>
+    select(-a, -b, -day_b) |> as.data.frame()
+}
+
 # =============================================================================
 # 0  DATA PREPARATION
 # =============================================================================
@@ -454,10 +466,9 @@ for (i in which(rr$p_BH < .05)) {
   if (!grepl(":", term) || !grepl("DayThisTime", term)) next
   fac <- setdiff(strsplit(term, ":")[[1]], "DayThisTime")
   say("\n--- ", rr$DV[i], " : ", fac, " within each session ---")
-  em <- try(emmeans(artlm(rr_models[[v]], term), as.formula(paste0("pairwise ~ ", fac, " | DayThisTime")),
-                    adjust = "holm"), silent = TRUE)
-  if (inherits(em, "try-error")) { say("  contrast failed"); next }
-  con <- as.data.frame(em$contrasts); con$DV <- rr$DV[i]; con$Term <- term
+  con <- try(session_contrasts(rr_models[[v]], term), silent = TRUE)
+  if (inherits(con, "try-error")) { say("  contrast failed"); next }
+  con$DV <- rr$DV[i]; con$Term <- term
   capt(con[, c("contrast", "DayThisTime", "estimate", "SE", "df", "t.ratio", "p.value")])
   rr_post[[paste(v, term)]] <- con
 }
