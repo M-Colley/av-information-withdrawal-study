@@ -543,8 +543,9 @@ info_vs_time <- lapply(DVS$var, function(v) {
   m0 <- suppressMessages(lmer(f0, data = d)); m1 <- suppressMessages(lmer(f1, data = d))
   m2 <- suppressMessages(lmer(f2, data = d))
   s  <- summary(m2)$coefficients
+  # the fixed effects differ, so the AIC needs maximum likelihood fits
   data.frame(DV = DVS$label[DVS$var == v],
-             AIC_time = AIC(m0), AIC_info = AIC(m1), AIC_both = AIC(m2),
+             AIC_time = AIC(refitML(m0)), AIC_info = AIC(refitML(m1)), AIC_both = AIC(refitML(m2)),
              b_time = s["DayC", "Estimate"],      p_time = s["DayC", "Pr(>|t|)"],
              b_info = s["InfoLevel", "Estimate"], p_info = s["InfoLevel", "Pr(>|t|)"])
 }) |> bind_rows()
